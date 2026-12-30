@@ -6,7 +6,7 @@ exercises: 5
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Log onto to a running instance
+- Log on to a running instance
 - Log off from a running instance
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -88,7 +88,7 @@ operating system, but sometimes requires additional software.
 
 #### Connecting using PC
 
-*Prerequisites*: You must have an SSH client. There are several free options but you should have installed [PuTTY.exe](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) at the begining of the workshop, and we're going to continue using that.
+*Prerequisites*: You must have an SSH client. There are several free options, but you should have installed [PuTTY.exe](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) at the beginning of the workshop, and we're going to continue using that.
 
 1. Open PuTTY
 
@@ -108,7 +108,7 @@ operating system, but sometimes requires additional software.
 
 5. In the final step, you will be asked to provide a login and password
   
-  **Note:** When typing your password, it is common in Unix/Linux not see any asterisks (e.g. \`\*\*\*\*) or moving cursors. Just continue typing
+  **Note:** When typing your password, it is common in Unix/Linux not to see any asterisks (e.g. `****`) or moving cursors. Just continue typing.
   
   ![](fig/putty_screenshot_3.png){alt='Screenshot of a command line window demonstrating how to type passwords in Unix/Linux'}
 
@@ -148,7 +148,7 @@ Mac and Linux operating systems will already have terminals installed.
 
 5. In the final step, you will be asked to provide a login and password
   
-  **Note:** When typing your password, it is common in Unix/Linux not see any asterisks (e.g. `****`) or moving cursors. Just continue typing.
+  **Note:** When typing your password, it is common in Unix/Linux not to see any asterisks (e.g. `****`) or moving cursors. Just continue typing.
 
 You should now be connected!
 
@@ -157,7 +157,7 @@ You should now be connected!
 ## Logging off a cloud instance
 
 Logging off your instance is a lot like logging out of your local computer: it stops any processes
-that are currently running, but doesn't shut the computer off. AWS instances acrue charges whenever
+that are currently running, but doesn't shut the computer off. AWS instances accrue charges whenever
 they are running, *even if you are logged off*.
 
 If you are *completely* done with your AWS instance, you will need to **terminate** it after you log off. Instructions for terminating an instance are here: [launching cloud instances on your own](../learners/LaunchingInstances.md).
@@ -173,7 +173,7 @@ Amandas-MacBook-Pro-3 $
 ## Logging back in
 
 Internet connections can be slow or unstable. If you're just browsing the internet, that means you have
-reload pages, or wait for pictures to load. When you're working in cloud, that means you'll sometimes
+to reload pages, or wait for pictures to load. When you're working in the cloud, that means you'll sometimes
 be suddenly disconnected from your instance when you weren't expecting it. Even on the best internet
 connections, your signal will occasionally drop, so it's good to know the above SSH steps, and be able
 to log into AWS without looking up the instructions each time.

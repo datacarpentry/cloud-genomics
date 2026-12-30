@@ -62,7 +62,7 @@ $
 
 ## Verifying your environment
 
-Now that we have connected here are a few commands that tell you a little about the machine you have connected to:
+Now that we have connected, here are a few commands that tell you a little about the machine you have connected to:
 
 - `whoami` - shows your username on computer you have connected to:
   
@@ -173,7 +173,7 @@ Many times when we refer to a background process we are talking about what is
 running a command and returning to shell prompt. Here we describe a program that will
 allow us to run our entire shell and keep that process running even if we disconnect: `tmux`. If you don't have `tmux` on your system, you should still be able to use `screen`. This is another program that has mostly the same capabilities as `tmux`. It's a lot older, though, so can be more clunky to use; however, it is likely to be available on any cloud system you encounter.
 
-In both `tmux` and `screen`, you open a 'session'. A 'session' can be thought of as a window for `tmux` or `screen`, you might open an terminal to do one thing on the a computer and then open a new terminal to work on another task at the command line.
+In both `tmux` and `screen`, you open a 'session'. A 'session' can be thought of as a window for `tmux` or `screen`; you might open a terminal to do one thing on a computer, and then open a new terminal to work on another task at the command line.
 
 As you work, an open session will stay active until you close this session. Even if you disconnect from your machine, the jobs you start in this session will run till completion.
 
@@ -269,7 +269,7 @@ You can end sessions:
 
 ## Installing additional software
 
-By default `tmux` is not installed in most cloud Linux instances. However when you start a new instance, you can install new software packages using Package Managers like YUM (for Red Hat and Centos instances) or APT (for Debian or Ubuntu instances).
+By default `tmux` is not installed in most cloud Linux instances. However, when you start a new instance, you can install new software packages using package managers like YUM (for Red Hat and CentOS instances) or APT (for Debian or Ubuntu instances).
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
@@ -282,7 +282,7 @@ instance.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-### Search for APT packages using including software
+### Search for APT packages
 
 Most common software tools will have a package named with the same name, but this is not always the case. If you know the name of the program you wish to install, but are not sure of the package name, you can use the `apt` program to search packages:
 
@@ -330,6 +330,10 @@ would you need to install the old version of BLAST?
 
 Once you know the package name, you could install it using `apt install`:
 
+```bash
+$ sudo apt install <package_name>
+```
+
 :::::::::::::::::::::::::::::::::::::::::  callout
 
 ## Reminder
@@ -343,25 +347,25 @@ these commands on your workshop instance.
 #### Update APT
 
 Before installing or upgrading any system packages, you should always update the local APT cache. That ensures you'll install the latest version.
-Note that the instructions now start with `sudo`, which is short for 'super user do'. `sudo` is a program that allows a user to users to run programs as an administrator without logging off and then logging back in as the admin.
+Note that the instructions now start with `sudo`, which is short for 'super user do'. `sudo` is a program that allows a user to run programs as an administrator without logging off and then logging back in as the admin.
 
 So, in this line:
 
 ```bash
-$ sudo apt upgrade
+$ sudo apt update
 ```
 
-we are first invoking `sudo`, and then having the `sudo` program run `apt upgrade`. This way, `apt upgrade` is run from the administrator account. You can actually try to run that line if you want, you'll be prompted to input the administrator password:
+we are first invoking `sudo`, and then having the `sudo` program run `apt update`. This way, `apt update` is run from the administrator account. You can actually try to run that line if you want; you'll be prompted to input the administrator password:
 
 ```bash
-$ sudo apt upgrade
+$ sudo apt update
 [sudo] password for dcuser:
 ```
 
-Since we don't have the adminstrator password, our request will be rejected:
+Since we don't have the administrator password, our request will be rejected:
 
 ```bash
-dcuser@ip-172-31-26-134:~$ sudo apt upgrade
+dcuser@ip-172-31-26-134:~$ sudo apt update
 password for dcuser:
 dcuser is not in the sudoers file.  This incident will be reported.
 dcuser@ip-172-31-26-134:~$
@@ -370,7 +374,7 @@ dcuser@ip-172-31-26-134:~$
 If we *did* have the administrator password, we would have seen this:
 
 ```bash
-$ sudo apt upgrade
+$ sudo apt update
 password for dcuser:
 Hit:1 http://au.archive.ubuntu.com/ubuntu xenial InRelease
 Get:2 http://au.archive.ubuntu.com/ubuntu xenial-updates InRelease [102 kB]
@@ -379,9 +383,9 @@ Fetched 3,413 kB in 1s (2,233 kB/s)
 Reading package lists... Done
 ```
 
-And one the cache is updated, we could have then requested that APT install a program. To have APT find packages, we used `apt search`, which told the program APT to run it's sub-program 'search' but to install packages, we need to use the subprogram 'install'. Confusingly, there is also an `apt-get` program with an 'install' subprogram which does exactly the same thing, in 99% of cases, it doesn't matter whether you use `apt install` or `apt-get install`.
+And once the cache is updated, we could have then requested that APT install a program. To have APT find packages, we used `apt search`, which told the program APT to run its sub-program 'search', but to install packages, we need to use the sub-program 'install'. Confusingly, there is also an `apt-get` program with an 'install' sub-program which does exactly the same thing; in 99% of cases, it doesn't matter whether you use `apt install` or `apt-get install`.
 
-As with the 'upgrade' command, this will require the administrator password that we don't have, but on your own machine, you'd get output like this:
+As with the 'update' command, this will require the administrator password that we don't have, but on your own machine, you'd get output like this:
 
 ```bash
 $ sudo apt install tmux

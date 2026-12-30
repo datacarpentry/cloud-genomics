@@ -1,5 +1,5 @@
 ---
-title: Why of cloud computing
+title: Why use cloud computing?
 teaching: 5
 exercises: 0
 ---
